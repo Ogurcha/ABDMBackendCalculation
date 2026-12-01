@@ -52,6 +52,9 @@ namespace Abdm.Calculation.BLL.Models.DataTransfer
 
         public bool IsValidResponse => IssoId > 0 && CPNumber > 0;
 
+        /// <summary>
+        /// Треугольники, вычесленные триангуляцией
+        /// </summary>
         public Vector3I[]? TrianglesToCache { get; set; }
     }
 }

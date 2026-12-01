@@ -40,6 +40,9 @@ namespace Abdm.Calculation.BLL.Models.DataTransfer
         /// </summary>
         public int ReportId { get; set; }
 
+        /// <summary>
+        /// Треугольники, вычесленные триангуляцией
+        /// </summary>
         public Vector3I[]? TrianglesToCache { get; set; }
     }
 }
