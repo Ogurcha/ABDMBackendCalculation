@@ -17,6 +17,11 @@ namespace Abdm.Calculation.WebApi.RequestModels
         public LineDataItemRequestModel[]? LineData { get; set; }
 
         /// <summary>
+        /// Полигоны. Индексы точек (base 0), по которым нужно соединять точки, чтобы получить пов-ть
+        /// </summary>
+        public int[]? Triangles { get; set; }
+
+        /// <summary>
         /// Максимальное значение всех точек по X
         /// </summary>
         [JsonPropertyName("maxX")]
@@ -45,13 +50,6 @@ namespace Abdm.Calculation.WebApi.RequestModels
         /// </summary>
         [JsonPropertyName("maxZ")]
         public double? MaxZ { get; set; }
-
-        /// <summary>
-        /// Перечисление, указывающее на то, как поверхность будет подвергаться нагрузке
-        /// CpSubType в старом клиенте
-        /// </summary>
-        [JsonPropertyName("cpVid")]
-        public int? CpVid { get; set; }
 
         /// <summary>
         /// Проектная устойчивость структуры. Без учёта собственного веса
@@ -83,6 +81,30 @@ namespace Abdm.Calculation.WebApi.RequestModels
         /// </summary>
         [JsonPropertyName("kStrength")]
         public double? KStrength { get; set; }
+
+        /// <summary>
+        /// тип чекпоинта - балка или опора
+        /// </summary>
+        [JsonPropertyName("c_typnk")]
+        public int? Ctypnk { get; set; }
+
+        /// <summary>
+        /// тип проверки на чекпоинте - зависит от типа дефформации
+        /// </summary>
+        [JsonPropertyName("c_cptype")]
+        public int? Ccptype { get; set; }
+
+        /// <summary>
+        /// лямбда - используется для расчета коеффициентов напряжения
+        /// </summary>
+        [JsonPropertyName("lambda")] 
+        public double? Lambda { get; set; }
+
+        /// <summary>
+        /// Номер структуры (пролетного строения) сооружения, к которому отностится чекпоинт
+        /// </summary>
+        [JsonPropertyName("substructure_id")]
+        public double? SubstructureId { get; set; }
 
         #region PillarProperties
 
@@ -167,6 +189,9 @@ namespace Abdm.Calculation.WebApi.RequestModels
         [JsonPropertyName("Mp")]
         public double? Mp { get; set; }
         #endregion
+
+        [JsonPropertyName("material")]
+        public MaterialRequestModel Material { get; set; }
     }
 
     public class SurfaceDataItemRequestModel

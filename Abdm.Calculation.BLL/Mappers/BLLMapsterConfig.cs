@@ -1,5 +1,6 @@
 ﻿using Abdm.Calculation.BLL.Enums;
 using Abdm.Calculation.BLL.Helpers;
+using Abdm.Calculation.BLL.Interfaces;
 using Abdm.Calculation.BLL.Models;
 using Abdm.Calculation.BLL.Models.DataTransfer;
 using Abdm.Calculation.DAL.DataTransferObjects;
@@ -31,7 +32,10 @@ namespace Abdm.Calculation.BLL.Mappers
             .Map(dst => dst.MyStrength, src => src.MyStrength)
             .Map(dst => dst.ConstLoad, src => src.ConstLoad)
             .Map(dst => dst.PedestrianLoad, src => src.PedestrianLoad)
-            .Map(dst => dst.OtherLoad, src => src.OtherLoad);
+            .Map(dst => dst.OtherLoad, src => src.OtherLoad)
+            .Map(dst => dst.StrainCalculationGroupType, src => src.StrainCalculationType.Map())
+            .Map(dst => dst.StrainCalculationType, src => src.StrainCalculationType)
+            .Map(dst => dst.Material, src => src.MaterialRaw.Map());
 
             TypeAdapterConfig<LoadSchema, LoadModel>
             .NewConfig()
@@ -165,5 +169,29 @@ namespace Abdm.Calculation.BLL.Mappers
             StrainCalculationTypeEnum.st70 => StrainCalculationGroupTypeEnum.Pillar,
             _ => StrainCalculationGroupTypeEnum.Unknown
         };
+
+        public static IMaterial? Map(this MaterialRaw materialRaw)
+        {
+            if (materialRaw?.PillarMaterialType != null 
+                && materialRaw?.PillarType != null)
+            {
+                return new PillarMaterial { 
+                    MaterialType = materialRaw.MaterialType, 
+                    PillarType = materialRaw.PillarType 
+                };
+            }
+            if (materialRaw?.MaterialType != null 
+                && materialRaw?.StaticSystemType != null
+                && materialRaw?.SuperStructureType != null)
+            {
+                return new SurfaceMaterial
+                {
+                    MaterialType = materialRaw.MaterialType,
+                    StaticSystemType = materialRaw.StaticSystemType,
+                    SuperStructureType = materialRaw.SuperStructureType
+                };
+            }
+            return null;
+        }
     }
 }

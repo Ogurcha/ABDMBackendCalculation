@@ -57,10 +57,29 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             }
             );
 
+            TypeAdapterConfig<PassageIntervalRequestModel, PassageInterval>
+            .NewConfig()
+            .Map(dst => dst.TotalWidth, src => src.BGab)
+            .Map(dst => dst.AbsolutePositionLeft, src => src.Bogrl)
+            .Map(dst => dst.AbsolutePositionRight, src => src.Bogrr)
+            .Map(dst => dst.SafetyLineLeft, src => src.Blp)
+            .Map(dst => dst.SafetyLineRight, src => src.Bpb)
+            .Map(dst => dst.LaneCount, src => src.Kpolos >= 1 ? src.Kpolos : 1)
+            .Map(dst => dst.Type, src => src.Wproezd);
+
+            TypeAdapterConfig<MaterialRequestModel, MaterialRaw>
+            .NewConfig()
+            .Map(dst => dst.MaterialType, src => src.Cmpsbm)
+            .Map(dst => dst.StaticSystemType, src => src.Csistps)
+            .Map(dst => dst.SuperStructureType, src => src.Ctypps)
+            .Map(dst => dst.PillarMaterialType, src => src.Cmatop)
+            .Map(dst => dst.PillarType, src => src.Ctypop);
+
             TypeAdapterConfig<SurfaceRequestModel, Surface>
             .NewConfig()
             .Map(dst => dst.SurfacePoints, src => src.SurfaceData)
             .Map(dst => dst.PillarData, src => src.LineData)
+            .Map(dst => dst.Triangles, src => src.Triangles)
             .Map(dst => dst.MaxX, src => src.MaxX)
             .Map(dst => dst.MaxY, src => src.MaxY)
             .Map(dst => dst.MaxZ, src => src.MaxZ)
@@ -71,6 +90,10 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             .Map(dst => dst.PedestrianLoad, src => src.ConstPesh)
             .Map(dst => dst.OtherLoad, src => src.ConstOther)
             .Map(dst => dst.KStrength, src => src.KStrength)
+            .Map(dst => dst.CheckPointType, src => src.Ctypnk)
+            .Map(dst => dst.StrainCalculationType, src => src.Ccptype)
+            .Map(dst => dst.Lambda, src => src.Lambda)
+            .Map(dst => dst.SubstructureId, src => src.SubstructureId)
             .Map(dst => dst.WorkSign, src => src.WorkSign)
             .Map(dst => dst.Es, src => src.Es)
             .Map(dst => dst.Ea, src => src.Ea)
@@ -94,15 +117,14 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             .Map(dst => dst.M1, src => src.M1)
             .Map(dst => dst.M2g, src => src.M2g)
             .Map(dst => dst.Xsi1, src => src.Xsi1)
-            .Map(dst => dst.Mp, src => src.Mp);
+            .Map(dst => dst.Mp, src => src.Mp)
+            .Map(dst => dst.MaterialRaw, src => src.Material);
 
             TypeAdapterConfig<RoadwayRequestModel, Roadway>
             .NewConfig()
-            .Map(dst => dst.LineNumber, src => src.LineNumber ?? 1)
             .Map(dst => dst.RoadHeight, src => src.RoadHeight)
-            .Map(dst => dst.LeftSafeline, src => src.LeftSafeline)
-            .Map(dst => dst.RightSafeline, src => src.RightSafeline)
-            .Map(dst => dst.PositionShift, src => src.PositionShift);
+            .Map(dst => dst.PositionShift, src => src.PositionShift)
+            .Map(dst => dst.PassageIntervals, src => src.PassageIntervals);
 
             TypeAdapterConfig<PassTypeCalculationRequest, PassTypeCalculationParameters>
             .NewConfig()
