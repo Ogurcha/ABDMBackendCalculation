@@ -15,11 +15,11 @@ namespace Abdm.Calculation.BLL.Mappers
     {
         public static void BLLMapsterSetup()
         {
-            TypeAdapterConfig<PassageIntervalDto, PassageInterval>
+            TypeAdapterConfig<PassageIntervalDto, PassageIntervalRelative>
             .NewConfig()
             .Map(dst => dst.TotalWidth, src => src.b_gab)
-            .Map(dst => dst.AbsolutePositionLeft, src => src.b_ogr_l)
-            .Map(dst => dst.AbsolutePositionRight, src => src.b_ogr_r)
+            .Map(dst => dst.RelativePositionLeft, src => src.b_ogr_l)
+            .Map(dst => dst.RelativePositionRight, src => src.b_ogr_r)
             .Map(dst => dst.SafetyLineLeft, src => src.b_lp)
             .Map(dst => dst.SafetyLineRight, src => src.b_pb)
             .Map(dst => dst.LaneCount, src => src.k_polos >= 1 ? src.k_polos : 1)

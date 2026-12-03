@@ -170,7 +170,7 @@ namespace Abdm.Calculation.BLL.Coordinators
                 surface.CheckPointType,
                 cancellationToken);
 
-            if (data.Roadway.PassageIntervals.SequenceEqual(intervals, new PassageIntervalEqualityComparer(doubleEqualityComparer)))
+            if (!data.Roadway.PassageIntervals.SequenceEqual(intervals, new PassageIntervalEqualityComparer(doubleEqualityComparer)))
             {
                 return new ResultMonad<object>(new Exception("PassageIntervalsAreWrong"));
             }
