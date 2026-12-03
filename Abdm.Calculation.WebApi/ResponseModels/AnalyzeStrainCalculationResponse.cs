@@ -45,5 +45,10 @@ namespace Abdm.Calculation.WebApi.ResponseModels
         [JsonPropertyName("report_id")]
         public int ReportId { get; set; }
 
+        /// <summary>
+        /// Треугольники, вычесленные триангуляцией
+        /// </summary>
+        [JsonPropertyName("triangles")]
+        public int[]? Triangles { get; set; }
     }
 }

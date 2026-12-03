@@ -16,9 +16,8 @@ namespace Abdm.Calculation.BLL.Helpers
         private const double AB151Distance = 7.5d;
         private const double AB151Interval = 0.96d;
 
-        public static VehicleRollingSmallModel Fix(VehicleRollingSmallModel dataModel, SurfaceDataDto surfaceDataDto, PassTypeCalculationParameters rawData)
+        public static VehicleRollingSmallModel Fix(VehicleRollingSmallModel dataModel, PassTypeCalculationParameters rawData)
         {
-            dataModel.Surface.Lambda = surfaceDataDto.Lambda;
             if (dataModel.Surface.MyStrength < 0)
             {
                 dataModel.Surface.MyStrength = -dataModel.Surface.MyStrength;
@@ -43,9 +42,10 @@ namespace Abdm.Calculation.BLL.Helpers
             dataModel.Load.SecondaryLoadModel = rawData.SecondaryLoadSchema.Adapt<LoadModel>();
             dataModel.Surface.RoadCoatSize = rawData.Roadway.RoadHeight;
 
-            if (surfaceDataDto.CheckPointType == DAL.Enums.CheckPointTypeEnum.PillarParts || surfaceDataDto.CheckPointType == DAL.Enums.CheckPointTypeEnum.Pillar)
+            if (rawData.Surface.CheckPointType == DAL.Enums.CheckPointTypeEnum.PillarParts 
+                || rawData.Surface.CheckPointType == DAL.Enums.CheckPointTypeEnum.Pillar)
             {
-                surfaceDataDto.StrainCalculationType = DAL.Enums.StrainCalculationTypeEnum.st70;
+                dataModel.Surface.StrainCalculationType = DAL.Enums.StrainCalculationTypeEnum.st70;
             }
 
             return dataModel;

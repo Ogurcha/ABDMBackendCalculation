@@ -1,5 +1,4 @@
-﻿using System.Text.Json.Serialization;
-using Abdm.Calculation.DAL.Enums;
+﻿using Abdm.Calculation.DAL.Enums;
 using Abdm.Calculation.Maths.Models;
 
 namespace Abdm.Calculation.BLL.Models
@@ -15,6 +14,11 @@ namespace Abdm.Calculation.BLL.Models
         /// Данные по опоре. Если чекпоинт не являтся опорой - массив пустой
         /// </summary>
         public required Vector2D[] PillarData { get; set; }
+
+        /// <summary>
+        /// Полигоны. Индексы точек (base 0), по которым нужно соединять точки, чтобы получить пов-ть
+        /// </summary>
+        public required Vector3I[] Triangles { get; set; }
 
         /// <summary>
         /// Максимальное значение всех точек по X
@@ -42,12 +46,6 @@ namespace Abdm.Calculation.BLL.Models
         public double MaxZ { get; set; }
 
         /// <summary>
-        /// Перечисление, указывающее на то, как поверхность будет подвергаться нагрузке
-        /// CpSubType в старом клиенте
-        /// </summary>
-        public CheckPointTypeEnum CheckPointType { get; set; }
-
-        /// <summary>
         /// Проектная устойчивость структуры. Без учёта собственного веса
         /// </summary>
         public double MyStrength { get; set; }
@@ -71,6 +69,27 @@ namespace Abdm.Calculation.BLL.Models
         /// Коэффициент устойчивости. По дефолту всегда 1.
         /// </summary>
         public double KStrength { get; set; }
+
+        /// <summary>
+        /// тип чекпоинта - балка или опора
+        /// Перечисление, указывающее на то, как поверхность будет подвергаться нагрузке
+        /// </summary>
+        public CheckPointTypeEnum CheckPointType { get; set; }
+
+        /// <summary>
+        /// тип проверки на чекпоинте - зависит от типа дефформации
+        /// </summary>
+        public StrainCalculationTypeEnum StrainCalculationType { get; set; }
+
+        /// <summary>
+        /// лямбда - используется для расчета коеффициентов напряжения
+        /// </summary>
+        public double Lambda { get; set; }
+
+        /// <summary>
+        /// Номер структуры (пролетного строения) сооружения, к которому отностится чекпоинт
+        /// </summary>
+        public int SubstructureId { get; internal set; }
 
         #region SteelConcreteProperties
         public double? WorkSign { get; set; }
@@ -121,5 +140,7 @@ namespace Abdm.Calculation.BLL.Models
 
         public double? Mp { get; set; }
         #endregion
+
+        public required MaterialRaw MaterialRaw { get; set; }
     }
 }

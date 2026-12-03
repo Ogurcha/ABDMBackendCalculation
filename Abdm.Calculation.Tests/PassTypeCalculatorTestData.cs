@@ -4776,14 +4776,14 @@ namespace Abdm.Calculation.Tests
                 ConstLoad = 0.45f,
                 PedestrianLoad = 0.0f,
                 KStrength = 1.0f,
+                MaterialRaw = new(),
+                Triangles = []
             },
             Roadway = new Roadway
             {
-                LineNumber = 2,
                 RoadHeight = 0.24f,
-                LeftSafeline = 0.15f,
-                RightSafeline = 0.15f,
                 PositionShift = 1.46f,
+                PassageIntervals  = []
             }
         };
 
