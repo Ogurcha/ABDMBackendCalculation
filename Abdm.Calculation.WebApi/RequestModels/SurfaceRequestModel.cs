@@ -19,7 +19,8 @@ namespace Abdm.Calculation.WebApi.RequestModels
         /// <summary>
         /// Полигоны. Индексы точек (base 0), по которым нужно соединять точки, чтобы получить пов-ть
         /// </summary>
-        public int[]? Triangles { get; set; }
+        [JsonPropertyName("triangles")]
+        public int[][]? Triangles { get; set; }
 
         /// <summary>
         /// Максимальное значение всех точек по X
