@@ -25,6 +25,14 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             .Map(dst => dst.Y, src => src.Y)
             .Map(dst => dst.Z, src => src.Z);
 
+            TypeAdapterConfig<int[], Vector3I>
+            .NewConfig()
+            .MapWith(src => new Vector3I(src[0], src[1], src[2]));
+
+            TypeAdapterConfig<Vector3I, int[]>
+            .NewConfig()
+            .MapWith(src => new[] { src.X, src.Y, src.Z });
+
             TypeAdapterConfig<AxleRequestModel, Axle>
             .NewConfig()
             .Map(dst => dst.RelativePosition, src => src.Y)
