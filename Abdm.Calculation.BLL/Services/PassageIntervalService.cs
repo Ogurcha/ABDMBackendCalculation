@@ -15,35 +15,55 @@ namespace Abdm.Calculation.BLL.Services
             CancellationToken cancellationToken)
         {
             var queryResult = await passageIntervalRepository.GetPassageIntervals(issoId, cancellationToken);
-            var passageIntervals = queryResult.Adapt<PassageInterval[]>();
+            var passageIntervals = queryResult.Adapt<PassageIntervalRelative[]>();
 
-            var filteredIntervals = FilterIntervals(passageIntervals);
+            return PassageIntervalService.GetPassageIntervals(passageIntervals, globalPositionShift).ToArray();
+        }
+
+        public static IEnumerable<PassageInterval> GetPassageIntervals(PassageIntervalRelative[] passageIntervalRelative, double globalPositionShift)
+        {
+            var passageIntervals = FilterIntervals(passageIntervalRelative);
 
             double rightSideExtraShift = default;
-            var right = filteredIntervals.Where(x => x.Type == Enums.PassageIntervalTypeEnum.RightInterval).FirstOrDefault();
+            var right = passageIntervals.Where(x => x.Type == Enums.PassageIntervalTypeEnum.RightInterval).FirstOrDefault();
             if (right != null)
             {
-                var fenceSize = right.AbsolutePositionLeft;
-                var leftSideSize = filteredIntervals.Where(x => x.Type == Enums.PassageIntervalTypeEnum.LeftInterval)
+                var fenceSize = right.RelativePositionLeft;
+                var leftSideSize = passageIntervals.Where(x => x.Type == Enums.PassageIntervalTypeEnum.LeftInterval)
                     .First().TotalWidth;
                 rightSideExtraShift = fenceSize + leftSideSize;
             }
 
-            foreach (var intervalModel in filteredIntervals)
+            foreach (var intervalModel in passageIntervals)
             {
                 if (intervalModel.Type != Enums.PassageIntervalTypeEnum.RightInterval)
                 {
-                    intervalModel.AbsolutePositionLeft = globalPositionShift;
-                    intervalModel.AbsolutePositionRight = globalPositionShift + intervalModel.TotalWidth;
+                    yield return new PassageInterval
+                    {
+                        TotalWidth = intervalModel.TotalWidth,
+                        AbsolutePositionLeft = globalPositionShift,
+                        AbsolutePositionRight = globalPositionShift + intervalModel.TotalWidth,
+                        SafetyLineLeft = intervalModel.SafetyLineLeft,
+                        SafetyLineRight = intervalModel.SafetyLineRight,
+                        LaneCount = intervalModel.LaneCount,
+                        Type = intervalModel.Type,
+                    };
+
                 }
                 else
                 {
-                    intervalModel.AbsolutePositionLeft = globalPositionShift + rightSideExtraShift;
-                    intervalModel.AbsolutePositionRight = globalPositionShift + rightSideExtraShift + intervalModel.TotalWidth;
+                    yield return new PassageInterval
+                    {
+                        TotalWidth = intervalModel.TotalWidth,
+                        AbsolutePositionLeft = globalPositionShift + rightSideExtraShift,
+                        AbsolutePositionRight = globalPositionShift + rightSideExtraShift + intervalModel.TotalWidth,
+                        SafetyLineLeft = intervalModel.SafetyLineLeft,
+                        SafetyLineRight = intervalModel.SafetyLineRight,
+                        LaneCount = intervalModel.LaneCount,
+                        Type = intervalModel.Type,
+                    };
                 }
             }
-
-            return filteredIntervals;
         }
 
         /// <summary>
@@ -57,7 +77,7 @@ namespace Abdm.Calculation.BLL.Services
         /// можно использовать как двуполосное движение 
         /// для маленьких машин, так и однополосное для больших
         /// </summary>
-        private PassageInterval[] FilterIntervals(PassageInterval[]? passageIntervals)
+        private static PassageIntervalRelative[] FilterIntervals(PassageIntervalRelative[]? passageIntervals)
         {
             if (passageIntervals?.Any() != true)
             {

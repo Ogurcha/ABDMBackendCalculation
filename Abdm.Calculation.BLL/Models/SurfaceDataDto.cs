@@ -56,6 +56,6 @@ namespace Abdm.Calculation.BLL.Models
         /// <summary>
         /// Номер структуры (пролетного строения) сооружения, к которому отностится чекпоинт
         /// </summary>
-        public int SubstructureId { get; internal set; }
+        public int SubstructureId { get; set; }
     }
 }

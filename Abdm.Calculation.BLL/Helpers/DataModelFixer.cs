@@ -46,6 +46,7 @@ namespace Abdm.Calculation.BLL.Helpers
                 || rawData.Surface.CheckPointType == DAL.Enums.CheckPointTypeEnum.Pillar)
             {
                 dataModel.Surface.StrainCalculationType = DAL.Enums.StrainCalculationTypeEnum.st70;
+                dataModel.Surface.StrainCalculationGroupType = Enums.StrainCalculationGroupTypeEnum.Pillar;
             }
 
             return dataModel;

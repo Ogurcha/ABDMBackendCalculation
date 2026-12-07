@@ -65,11 +65,11 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             }
             );
 
-            TypeAdapterConfig<PassageIntervalRequestModel, PassageInterval>
+            TypeAdapterConfig<PassageIntervalRequestModel, PassageIntervalRelative>
             .NewConfig()
             .Map(dst => dst.TotalWidth, src => src.BGab)
-            .Map(dst => dst.AbsolutePositionLeft, src => src.Bogrl)
-            .Map(dst => dst.AbsolutePositionRight, src => src.Bogrr)
+            .Map(dst => dst.RelativePositionLeft, src => src.Bogrl)
+            .Map(dst => dst.RelativePositionRight, src => src.Bogrr)
             .Map(dst => dst.SafetyLineLeft, src => src.Blp)
             .Map(dst => dst.SafetyLineRight, src => src.Bpb)
             .Map(dst => dst.LaneCount, src => src.Kpolos >= 1 ? src.Kpolos : 1)
@@ -78,8 +78,8 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             TypeAdapterConfig<MaterialRequestModel, MaterialRaw>
             .NewConfig()
             .Map(dst => dst.MaterialType, src => src.Cmpsbm)
-            .Map(dst => dst.StaticSystemType, src => src.Csistps)
-            .Map(dst => dst.SuperStructureType, src => src.Ctypps)
+            .Map(dst => dst.StaticSystemType, src => src.Ctypps)
+            .Map(dst => dst.SuperStructureType, src => src.Csistps)
             .Map(dst => dst.PillarMaterialType, src => src.Cmatop)
             .Map(dst => dst.PillarType, src => src.Ctypop);
 
