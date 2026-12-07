@@ -4,89 +4,89 @@
     {
         public int WorkSign { get; set; }
 
-        public double Ea { get; internal set; }
+        public double Ea { get; set; }
 
-        public double Es { get; internal set; }
+        public double Es { get; set; }
 
-        public double Eb { get; internal set; }
+        public double Eb { get; set; }
 
-        public double M1 { get; internal set; }
+        public double M1 { get; set; }
 
-        public double M2g { get; internal set; }
+        public double M2g { get; set; }
 
-        public double Mp { get; internal set; }
+        public double Mp { get; set; }
 
         /// <summary>
         /// Расчетное сопротивление бетона на сжатие, МПа
         /// </summary>
-        public double Rb { get; internal set; }
+        public double Rb { get; set; }
 
         /// <summary>
         /// Расчетное сопротивление арматуры, МПа
         /// </summary>
-        public double Rr { get; internal set; }
+        public double Rr { get; set; }
 
-        public double Sd { get; internal set; }
+        public double Sd { get; set; }
 
-        public double L { get; internal set; }
+        public double L { get; set; }
 
         /// <summary>
         /// Расчетное сопротивление стали нижнего пояса, МПа
         /// </summary>
-        public double Rs1 { get; internal set; }
+        public double Rs1 { get; set; }
 
         /// <summary>
         /// Расчетное сопротивление стали верхнего пояса, МПа
         /// </summary>
-        public double Rs2 { get; internal set; }
+        public double Rs2 { get; set; }
 
         /// <summary>
         /// Предельная деформация бетона на сжатие
         /// </summary>
-        public double EpsilonBetaLim { get; internal set; }
+        public double EpsilonBetaLim { get; set; }
 
         /// <summary>
         /// Коэффициент пластических деформаций стальных поясов
         /// </summary>
-        public double X1Coefficient { get; internal set; }
+        public double X1Coefficient { get; set; }
 
-        public bool IsNegative { get; internal set; }
+        public bool IsNegative { get; set; }
 
-        public PlateTypeEnum PlateType { get; internal set; }
+        public PlateTypeEnum PlateType { get; set; }
 
         /// <summary>
         /// Предельная характеристика ползучести бетона
         /// </summary>
-        public double? TetaKrParam { get; internal set; }
+        public double? TetaKrParam { get; set; }
 
         /// <summary>
         /// Напряжения в бетоне от усадки σ(b,shr), МПа
         /// </summary>
-        public double? SigmaBetaShrParam { get; internal set; }
+        public double? SigmaBetaShrParam { get; set; }
 
         /// <summary>
         /// апряжения в арматуре от усадки σ(a,shr), МПа
         /// </summary>
-        public double? SigmaAlfaShrParam { get; internal set; }
+        public double? SigmaAlfaShrParam { get; set; }
 
         /// <summary>
         /// Напряжения в бетоне от разницы температур σ(b,t), МПа
         /// </summary>
-        public double? SigmaBetaTParam { get; internal set; }
+        public double? SigmaBetaTParam { get; set; }
 
         /// <summary>
         /// Напряжения в арматуре от разницы температур σ(a,t), МПа
         /// </summary>
-        public double? SigmaAlfaTParam { get; internal set; }
+        public double? SigmaAlfaTParam { get; set; }
 
         /// <summary>
         /// Максимальная разность температур, С˚
         /// </summary>
-        public double TMax { get; internal set; }
+        public double TMax { get; set; }
 
-        public double SigmaBetaKrParam { get; internal set; }
+        public double SigmaBetaKrParam { get; set; }
 
-        public double SigmaAlfaKrParam { get; internal set; }
+        public double SigmaAlfaKrParam { get; set; }
 
     }
 }

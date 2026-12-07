@@ -18,7 +18,7 @@ namespace Abdm.Calculation.BLL.Models
         /// <summary>
         /// Полигоны. Индексы точек (base 0), по которым нужно соединять точки, чтобы получить пов-ть
         /// </summary>
-        public required Vector3I[] Triangles { get; set; }
+        public required Vector3I[]? Triangles { get; set; }
 
         /// <summary>
         /// Максимальное значение всех точек по X
@@ -89,7 +89,7 @@ namespace Abdm.Calculation.BLL.Models
         /// <summary>
         /// Номер структуры (пролетного строения) сооружения, к которому отностится чекпоинт
         /// </summary>
-        public int SubstructureId { get; internal set; }
+        public int SubstructureId { get; set; }
 
         #region SteelConcreteProperties
         public double? WorkSign { get; set; }

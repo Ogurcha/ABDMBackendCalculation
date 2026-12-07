@@ -3,6 +3,7 @@ using Abdm.Calculation.BLL.Helpers;
 using Abdm.Calculation.BLL.Interfaces;
 using Abdm.Calculation.BLL.Models;
 using Abdm.Calculation.BLL.Models.DataTransfer;
+using Abdm.Calculation.BLL.Services;
 using Abdm.Calculation.BLL.Services.LowLevelCalculation;
 using Abdm.Calculation.Graphics;
 using Abdm.Calculation.Maths.Helpers;
@@ -40,7 +41,7 @@ namespace Abdm.Calculation.BLL.Coordinators
             bool? IsMirroredByZ,
             CancellationToken cancellationToken)
         {
-            var validateResult = await ValidationProcessTemp(data, IsMirroredByZ, cancellationToken);
+            var validateResult = await ValidationProcessTemp(data, IsMirroredByZ, doubleEqualityComparer, cancellationToken);
             if (!validateResult.IsSuccess)
             {
                 return new ResultMonad<VehicleRollingBigModel>(validateResult.Exception!);
@@ -85,7 +86,7 @@ namespace Abdm.Calculation.BLL.Coordinators
             return new ResultMonad<VehicleRollingBigModel>(new VehicleRollingBigModel
             {
                 Data = dataModel,
-                Intervals = data.Roadway.PassageIntervals,
+                Intervals = PassageIntervalService.GetPassageIntervals(data.Roadway.PassageIntervals, data.Roadway.PositionShift).ToArray(),
                 RoadRules = roadRules,
                 Mesh = mesh,
                 SecondaryMesh = secondaryMesh,
@@ -145,6 +146,7 @@ namespace Abdm.Calculation.BLL.Coordinators
         private async Task<ResultMonad<object>> ValidationProcessTemp(
             [DisallowNull] PassTypeCalculationParameters data,
             bool? IsMirroredByZ,
+            IEqualityComparer<double> equalityComparer,
             CancellationToken cancellationToken)
         {
             var intervals = await passageIntervalManager.GetPassageIntervals(data.IssoId,
@@ -170,7 +172,7 @@ namespace Abdm.Calculation.BLL.Coordinators
                 surface.CheckPointType,
                 cancellationToken);
 
-            if (!data.Roadway.PassageIntervals.SequenceEqual(intervals, new PassageIntervalEqualityComparer(doubleEqualityComparer)))
+            if (!PassageIntervalService.GetPassageIntervals(data.Roadway.PassageIntervals, data.Roadway.PositionShift).SequenceEqual(intervals, new PassageIntervalEqualityComparer(doubleEqualityComparer)))
             {
                 return new ResultMonad<object>(new Exception("PassageIntervalsAreWrong"));
             }
@@ -182,7 +184,7 @@ namespace Abdm.Calculation.BLL.Coordinators
             {
                 return new ResultMonad<object>(new Exception("StrainCalculationType"));
             }
-            if (data.Surface.Lambda != surface?.Lambda)
+            if (!equalityComparer.Equals(data.Surface.Lambda, surface?.Lambda ?? 0))
             {
                 return new ResultMonad<object>(new Exception("Lambda"));
             }
@@ -194,7 +196,7 @@ namespace Abdm.Calculation.BLL.Coordinators
             {
                 return new ResultMonad<object>(new Exception("MaterialType"));
             }
-            if (!data.Surface.Triangles.SequenceEqual(surface.Triangles))
+            if (data.Surface.Triangles != null && data.Surface.Triangles.SequenceEqual(surface.Triangles))
             {
                 return new ResultMonad<object>(new Exception("Triangles"));
             }
