@@ -53,12 +53,12 @@ namespace Abdm.Calculation.BLL.Models
         /// <summary>
         /// Тип точки проверки - влияет на типа расчётов
         /// </summary>
-        public StrainCalculationTypeEnum StrainCalculationType { get; internal set; }
+        public StrainCalculationTypeEnum StrainCalculationType { get; set; }
 
         /// <summary>
         /// Дополнительная опциональная информация для конкретного типа деформации
         /// </summary>
-        public IStrainTypeSpecificData? StrainTypeSpecificData { get; internal set; }
+        public IStrainTypeSpecificData? StrainTypeSpecificData { get; set; }
 
         /// <summary>
         /// Материал поверхности

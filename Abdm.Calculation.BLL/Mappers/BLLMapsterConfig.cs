@@ -1,4 +1,5 @@
-﻿using Abdm.Calculation.BLL.Enums;
+﻿using Abdm.Calculation.BLL.Entities;
+using Abdm.Calculation.BLL.Enums;
 using Abdm.Calculation.BLL.Helpers;
 using Abdm.Calculation.BLL.Interfaces;
 using Abdm.Calculation.BLL.Models;
@@ -15,11 +16,11 @@ namespace Abdm.Calculation.BLL.Mappers
     {
         public static void BLLMapsterSetup()
         {
-            TypeAdapterConfig<PassageIntervalDto, PassageInterval>
+            TypeAdapterConfig<PassageIntervalDto, PassageIntervalRelative>
             .NewConfig()
             .Map(dst => dst.TotalWidth, src => src.b_gab)
-            .Map(dst => dst.AbsolutePositionLeft, src => src.b_ogr_l)
-            .Map(dst => dst.AbsolutePositionRight, src => src.b_ogr_r)
+            .Map(dst => dst.RelativePositionLeft, src => src.b_ogr_l)
+            .Map(dst => dst.RelativePositionRight, src => src.b_ogr_r)
             .Map(dst => dst.SafetyLineLeft, src => src.b_lp)
             .Map(dst => dst.SafetyLineRight, src => src.b_pb)
             .Map(dst => dst.LaneCount, src => src.k_polos >= 1 ? src.k_polos : 1)
@@ -35,7 +36,8 @@ namespace Abdm.Calculation.BLL.Mappers
             .Map(dst => dst.OtherLoad, src => src.OtherLoad)
             .Map(dst => dst.StrainCalculationGroupType, src => src.StrainCalculationType.Map())
             .Map(dst => dst.StrainCalculationType, src => src.StrainCalculationType)
-            .Map(dst => dst.Material, src => src.MaterialRaw.Map());
+            .Map(dst => dst.Material, src => src.MaterialRaw.Map())
+            .Map(dst => dst.StrainTypeSpecificData, src => src.Map());
 
             TypeAdapterConfig<LoadSchema, LoadModel>
             .NewConfig()
@@ -107,7 +109,7 @@ namespace Abdm.Calculation.BLL.Mappers
 
             TypeAdapterConfig<Surface, IssoSteelConcreteParameters>
             .NewConfig()
-            .Map(dst => dst.WorkSign, src => src.WorkSign)
+            .Map(dst => dst.IsNegative, src => src.WorkSign > 0)
             .Map(dst => dst.Es, src => src.Es)
             .Map(dst => dst.Ea, src => src.Ea)
             .Map(dst => dst.Eb, src => src.Eb)
@@ -176,8 +178,8 @@ namespace Abdm.Calculation.BLL.Mappers
                 && materialRaw?.PillarType != null)
             {
                 return new PillarMaterial { 
-                    MaterialType = materialRaw.MaterialType, 
-                    PillarType = materialRaw.PillarType 
+                    MaterialType = (MaterialTypeEnum)materialRaw.PillarMaterialType, 
+                    PillarType = (PillarTypeEnum)materialRaw.PillarType
                 };
             }
             if (materialRaw?.MaterialType != null 
@@ -186,12 +188,49 @@ namespace Abdm.Calculation.BLL.Mappers
             {
                 return new SurfaceMaterial
                 {
-                    MaterialType = materialRaw.MaterialType,
-                    StaticSystemType = materialRaw.StaticSystemType,
-                    SuperStructureType = materialRaw.SuperStructureType
+                    MaterialType = (MaterialTypeEnum)materialRaw.MaterialType,
+                    StaticSystemType = (StaticSystemTypeEnum)materialRaw.StaticSystemType,
+                    SuperStructureType = (SuperStructureTypeEnum)materialRaw.SuperStructureType
                 };
             }
             return null;
+        }
+
+        public static IStrainTypeSpecificData? Map(this Surface surface)
+        {
+            if (surface.WorkSign == null
+                || surface.Es == null
+                || surface.Ea == null
+                || surface.Eb == null
+                || surface.TetaKr == null
+                || surface.EpsilonBetaLim == null
+                || surface.Rs1 == null
+                || surface.Rs2 == null
+                || surface.Rr == null
+                || surface.Rb == null
+                || surface.Tmax == null
+                || surface.PlateType == null
+                || surface.L == null
+                || surface.Sd == null
+                || surface.SigmaBetaKr == null
+                || surface.SigmaAlfaKr == null
+                || surface.SigmaBetaShr == null
+                || surface.SigmaAlfaShr == null
+                || surface.SigmaBetaT == null
+                || surface.SigmaAlfaT == null
+                || surface.M1 == null
+                || surface.M2g == null
+                || surface.Xsi1 == null
+                || surface.Mp == null)
+            {
+                return null;
+            }
+
+            return new SteelConcreteData
+            {
+                CrossSection = null,
+                SteelConcreteParameters = surface.Adapt<IssoSteelConcreteParameters>()
+            };
         }
     }
 }

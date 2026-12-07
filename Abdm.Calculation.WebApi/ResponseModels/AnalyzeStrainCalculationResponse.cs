@@ -49,6 +49,6 @@ namespace Abdm.Calculation.WebApi.ResponseModels
         /// Треугольники, вычесленные триангуляцией
         /// </summary>
         [JsonPropertyName("triangles")]
-        public int[]? Triangles { get; set; }
+        public int[][]? TrianglesToCache { get; set; }
     }
 }

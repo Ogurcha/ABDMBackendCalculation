@@ -17,7 +17,7 @@ namespace Abdm.Calculation.WebApi.ResponseModels.StrainAnalysis.Default
         public decimal PositionY { get; set; }
 
         [JsonPropertyName("positionYForImage")]
-        public decimal PositionYForImage { get; internal set; }
+        public decimal PositionYForImage { get; set; }
 
         [JsonPropertyName("wheels")]
         public required WheelAnalysisModel[] Wheels { get; set; }

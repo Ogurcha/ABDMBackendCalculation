@@ -15,6 +15,6 @@
         /// <summary>
         /// Перечисления характеристик движения по всем возможным интервалам по шириине
         /// </summary>
-        public required PassageInterval[] PassageIntervals { get; set; }
+        public required PassageIntervalRelative[] PassageIntervals { get; set; }
     }
 }

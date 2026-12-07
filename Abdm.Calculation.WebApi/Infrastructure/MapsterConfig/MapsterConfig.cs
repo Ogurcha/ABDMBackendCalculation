@@ -25,6 +25,14 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             .Map(dst => dst.Y, src => src.Y)
             .Map(dst => dst.Z, src => src.Z);
 
+            TypeAdapterConfig<int[], Vector3I>
+            .NewConfig()
+            .MapWith(src => new Vector3I(src[0], src[1], src[2]));
+
+            TypeAdapterConfig<Vector3I, int[]>
+            .NewConfig()
+            .MapWith(src => new[] { src.X, src.Y, src.Z });
+
             TypeAdapterConfig<AxleRequestModel, Axle>
             .NewConfig()
             .Map(dst => dst.RelativePosition, src => src.Y)
@@ -57,11 +65,11 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             }
             );
 
-            TypeAdapterConfig<PassageIntervalRequestModel, PassageInterval>
+            TypeAdapterConfig<PassageIntervalRequestModel, PassageIntervalRelative>
             .NewConfig()
             .Map(dst => dst.TotalWidth, src => src.BGab)
-            .Map(dst => dst.AbsolutePositionLeft, src => src.Bogrl)
-            .Map(dst => dst.AbsolutePositionRight, src => src.Bogrr)
+            .Map(dst => dst.RelativePositionLeft, src => src.Bogrl)
+            .Map(dst => dst.RelativePositionRight, src => src.Bogrr)
             .Map(dst => dst.SafetyLineLeft, src => src.Blp)
             .Map(dst => dst.SafetyLineRight, src => src.Bpb)
             .Map(dst => dst.LaneCount, src => src.Kpolos >= 1 ? src.Kpolos : 1)

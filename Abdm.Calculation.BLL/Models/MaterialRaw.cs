@@ -10,26 +10,26 @@ namespace Abdm.Calculation.BLL.Models
         /// <summary>
         /// Материал поверхности
         /// </summary>
-        public MaterialTypeEnum MaterialType { get; set; }
+        public MaterialTypeEnum? MaterialType { get; set; }
 
         /// <summary>
         /// Тип статической системы
         /// </summary>
-        public StaticSystemTypeEnum StaticSystemType { get; set; }
+        public StaticSystemTypeEnum? StaticSystemType { get; set; }
 
         /// <summary>
         /// Тип пролётного строения
         /// </summary>
-        public SuperStructureTypeEnum SuperStructureType { get; set; }
+        public SuperStructureTypeEnum? SuperStructureType { get; set; }
 
         /// <summary>
         /// Материал поверхности, если это опора
         /// </summary>
-        public MaterialTypeEnum PillarMaterialType { get; set; }
+        public MaterialTypeEnum? PillarMaterialType { get; set; }
 
         /// <summary>
         /// Тип опоры
         /// </summary>
-        public PillarTypeEnum PillarType { get; set; }
+        public PillarTypeEnum? PillarType { get; set; }
     }
 }
