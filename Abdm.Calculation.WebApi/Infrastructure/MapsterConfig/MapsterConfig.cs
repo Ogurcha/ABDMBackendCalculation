@@ -78,8 +78,8 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             TypeAdapterConfig<MaterialRequestModel, MaterialRaw>
             .NewConfig()
             .Map(dst => dst.MaterialType, src => src.Cmpsbm)
-            .Map(dst => dst.StaticSystemType, src => src.Ctypps)
-            .Map(dst => dst.SuperStructureType, src => src.Csistps)
+            .Map(dst => dst.StaticSystemType, src => src.Csistps)
+            .Map(dst => dst.SuperStructureType, src => src.Ctypps)
             .Map(dst => dst.PillarMaterialType, src => src.Cmatop)
             .Map(dst => dst.PillarType, src => src.Ctypop);
 

@@ -109,7 +109,7 @@ namespace Abdm.Calculation.BLL.Mappers
 
             TypeAdapterConfig<Surface, IssoSteelConcreteParameters>
             .NewConfig()
-            .Map(dst => dst.WorkSign, src => src.WorkSign)
+            .Map(dst => dst.IsNegative, src => src.WorkSign > 0)
             .Map(dst => dst.Es, src => src.Es)
             .Map(dst => dst.Ea, src => src.Ea)
             .Map(dst => dst.Eb, src => src.Eb)
