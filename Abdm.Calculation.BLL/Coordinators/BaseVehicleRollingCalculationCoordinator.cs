@@ -196,7 +196,7 @@ namespace Abdm.Calculation.BLL.Coordinators
             {
                 return new ResultMonad<object>(new Exception("MaterialType"));
             }
-            if (data.Surface.Triangles != null && data.Surface.Triangles.SequenceEqual(surface.Triangles))
+            if (data.Surface.Triangles != null && !data.Surface.Triangles.SequenceEqual(surface.Triangles))
             {
                 return new ResultMonad<object>(new Exception("Triangles"));
             }
