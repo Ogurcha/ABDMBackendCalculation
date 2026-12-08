@@ -20,7 +20,7 @@ namespace Abdm.Calculation.BLL.Coordinators
             CancellationToken cancellationToken)
         {
             var isMirroredByZ = parameters.Surface.MyStrength < 0;
-            var bigData = await baseCoordinator.PrepareDataModel(parameters, isMirroredByZ, cancellationToken);
+            var bigData = baseCoordinator.PrepareDataModel(parameters, isMirroredByZ, cancellationToken);
             if (!bigData.IsSuccess)
             {
                 return new ResultMonad<PassTypeCalculationResult>(bigData.Exception!);

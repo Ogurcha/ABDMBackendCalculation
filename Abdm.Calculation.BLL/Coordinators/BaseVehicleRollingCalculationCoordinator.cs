@@ -5,6 +5,7 @@ using Abdm.Calculation.BLL.Models;
 using Abdm.Calculation.BLL.Models.DataTransfer;
 using Abdm.Calculation.BLL.Services;
 using Abdm.Calculation.BLL.Services.LowLevelCalculation;
+using Abdm.Calculation.BLL.Services.SurfaceData;
 using Abdm.Calculation.Graphics;
 using Abdm.Calculation.Maths.Helpers;
 using Abdm.Calculation.Maths.Models;
@@ -16,43 +17,35 @@ namespace Abdm.Calculation.BLL.Coordinators
     /// <summary>
     /// Базовый координатор по прокатке ТС по поверхности влияния.
     /// </summary>
-    public class BaseVehicleRollingCalculationCoordinator(IPassageIntervalService passageIntervalManager,
-        ISurfaceDataService surfaceDataService,
+    public class BaseVehicleRollingCalculationCoordinator(
         IMeshManager meshManager,
         IRoadRulesFactory roadRulesFactory,
         IStrainResultService strainResultService,
         ISymmetryService symmetryService,
-        IMaterialService materialService,
         ICoefficientProviderFactory coefficientProviderFactory,
         IEnumerable<IProfileYZService> profileYZServices,
         IEnumerable<IVehicleStrainProvider> vehicleStrainProviders,
         IEnumerable<IVehicleTrajectoryManager> vehicleTrajectoryManagers,
-        IEqualityComparer<double> doubleEqualityComparer
+        IPillarDataService pillarDataService
         ) : IBaseVehicleRollingCalculationCoordinator
     {
         private const string meshErrorMessage = "Mesh construction failed";
         private const string noIntersectionsErrorMessage = "Mesh has no intersections in given passage intervals";
-        private const string passageIntervalErrorMessage = "Passage intervals for this isso have not been found";
-        private const string surfaceDataNotFoundErrorMessage = "Surface data for given isso and checkpoint was not found";
         private const string roadRulesNotFoundErrorMessage = "Road rules for given load were not found";
 
-        public async Task<ResultMonad<VehicleRollingBigModel>> PrepareDataModel(
+        public ResultMonad<VehicleRollingBigModel> PrepareDataModel(
             [DisallowNull] PassTypeCalculationParameters data,
             bool? IsMirroredByZ,
             CancellationToken cancellationToken)
         {
-            var validateResult = await ValidationProcessTemp(data, IsMirroredByZ, doubleEqualityComparer, cancellationToken);
-            if (!validateResult.IsSuccess)
-            {
-                return new ResultMonad<VehicleRollingBigModel>(validateResult.Exception!);
-            }
-
             var roadRulesNullable = roadRulesFactory.CreateRoadRuleStrategy(data.LoadSchema.Type, data.LoadSchema.Id, data.Snip);
             if (roadRulesNullable is not RoadRule[] roadRules)
             {
                 return new ResultMonad<VehicleRollingBigModel>(new Exception(roadRulesNotFoundErrorMessage));
             }
 
+            var intervalsModel = PassageIntervalService.GetPassageIntervals(data.Roadway.PassageIntervals, data.Roadway.PositionShift).ToArray();
+            pillarDataService.UpdateSurfaceDataFromPillarData(data.Surface, intervalsModel);
             var dataModel = data.Adapt<VehicleRollingSmallModel>();
             DataModelFixer.Fix(dataModel, data);
             dataModel.Load.IsSymmetric = symmetryService.IsLoadSymmetric(dataModel.Load);
@@ -86,7 +79,7 @@ namespace Abdm.Calculation.BLL.Coordinators
             return new ResultMonad<VehicleRollingBigModel>(new VehicleRollingBigModel
             {
                 Data = dataModel,
-                Intervals = PassageIntervalService.GetPassageIntervals(data.Roadway.PassageIntervals, data.Roadway.PositionShift).ToArray(),
+                Intervals = intervalsModel,
                 RoadRules = roadRules,
                 Mesh = mesh,
                 SecondaryMesh = secondaryMesh,
@@ -141,101 +134,6 @@ namespace Abdm.Calculation.BLL.Coordinators
                 DataModel = dataModel, 
                 StrainResults = strainResults
             });
-        }
-
-        private async Task<ResultMonad<object>> ValidationProcessTemp(
-            [DisallowNull] PassTypeCalculationParameters data,
-            bool? IsMirroredByZ,
-            IEqualityComparer<double> equalityComparer,
-            CancellationToken cancellationToken)
-        {
-            var intervals = await passageIntervalManager.GetPassageIntervals(data.IssoId,
-                data.Roadway.PositionShift, cancellationToken);
-            if (intervals?.Any() != true)
-            {
-                return new ResultMonad<object>(new Exception(passageIntervalErrorMessage));
-            }
-            var surfaceDataContainer = await surfaceDataService.GetSurfaceData(data.IssoId, data.CheckPointNumber, intervals, cancellationToken);
-            var surface = surfaceDataContainer?.Result;
-            if (surface?.Triangles == null || !(surfaceDataContainer?.IsSuccess == true))
-            {
-                var surfaceDataException = new ResultMonad<object>(new Exception(surfaceDataNotFoundErrorMessage));
-                if (surfaceDataContainer?.Exception != null)
-                {
-                    surfaceDataException.AddException(surfaceDataContainer.Exception);
-                }
-                return surfaceDataException;
-            }
-
-            if (!PassageIntervalService.GetPassageIntervals(data.Roadway.PassageIntervals, data.Roadway.PositionShift).SequenceEqual(intervals, new PassageIntervalEqualityComparer(doubleEqualityComparer)))
-            {
-                return new ResultMonad<object>(new Exception("PassageIntervalsAreWrong"));
-            }
-            if (data.Surface.CheckPointType != surface?.CheckPointType)
-            {
-                return new ResultMonad<object>(new Exception("CheckPointType"));
-            }
-            if (data.Surface.StrainCalculationType != surface?.StrainCalculationType)
-            {
-                return new ResultMonad<object>(new Exception("StrainCalculationType"));
-            }
-            if (!equalityComparer.Equals(data.Surface.Lambda, surface?.Lambda ?? 0))
-            {
-                return new ResultMonad<object>(new Exception("Lambda"));
-            }
-            if (data.Surface.SubstructureId != surface?.SubstructureId)
-            {
-                return new ResultMonad<object>(new Exception("SubstructureId"));
-            }
-            if (data.Surface.Triangles != null && !data.Surface.Triangles.SequenceEqual(surface.Triangles))
-            {
-                return new ResultMonad<object>(new Exception("Triangles"));
-            }
-            if (!data.Surface.SurfacePoints.SequenceEqual(surface.Points))
-            {
-                return new ResultMonad<object>(new Exception("SurfacePoints"));
-            }
-            return new ResultMonad<object>(new object());
-        }
-    }
-
-    public class PassageIntervalEqualityComparer : IEqualityComparer<PassageInterval>
-    {
-        private readonly IEqualityComparer<double> _doubleEqualityComparer;
-
-        public PassageIntervalEqualityComparer(IEqualityComparer<double>? doubleEqualityComparer = null)
-        {
-            _doubleEqualityComparer = doubleEqualityComparer ?? new DoubleEqualityComparer();
-        }
-
-        public bool Equals(PassageInterval? x, PassageInterval? y)
-        {
-            if (ReferenceEquals(x, y))
-                return true;
-
-            if (x is null || y is null)
-                return false;
-
-            return _doubleEqualityComparer.Equals(x.TotalWidth, y.TotalWidth)
-                && _doubleEqualityComparer.Equals(x.AbsolutePositionLeft, y.AbsolutePositionLeft)
-                && _doubleEqualityComparer.Equals(x.AbsolutePositionRight, y.AbsolutePositionRight)
-                && _doubleEqualityComparer.Equals(x.SafetyLineLeft, y.SafetyLineLeft)
-                && _doubleEqualityComparer.Equals(x.SafetyLineRight, y.SafetyLineRight)
-                && x.LaneCount == y.LaneCount
-                && x.Type == y.Type;
-        }
-
-        public int GetHashCode([DisallowNull] PassageInterval obj)
-        {
-            var hash = new HashCode();
-            hash.Add(obj.TotalWidth, _doubleEqualityComparer);
-            hash.Add(obj.AbsolutePositionLeft, _doubleEqualityComparer);
-            hash.Add(obj.AbsolutePositionRight, _doubleEqualityComparer);
-            hash.Add(obj.SafetyLineLeft, _doubleEqualityComparer);
-            hash.Add(obj.SafetyLineRight, _doubleEqualityComparer);
-            hash.Add(obj.LaneCount);
-            hash.Add(obj.Type);
-            return hash.ToHashCode();
         }
     }
 }
