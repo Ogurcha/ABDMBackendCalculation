@@ -16,7 +16,7 @@ namespace Abdm.Calculation.BLL.Coordinators
             [DisallowNull] StrainAnalysisParameters parameters,
             CancellationToken cancellationToken)
         {
-            var bigDataResult = await baseCoordinator.PrepareDataModel(parameters.Adapt<PassTypeCalculationParameters>(), null, cancellationToken);
+            var bigDataResult = baseCoordinator.PrepareDataModel(parameters.Adapt<PassTypeCalculationParameters>(), null, cancellationToken);
             if (!bigDataResult.IsSuccess)
             {
                 return new ResultMonad<StrainAnalysisResult>(bigDataResult.Exception!);

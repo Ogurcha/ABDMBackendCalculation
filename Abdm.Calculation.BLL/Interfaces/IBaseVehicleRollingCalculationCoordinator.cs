@@ -6,7 +6,7 @@ namespace Abdm.Calculation.BLL.Interfaces
 {
     public interface IBaseVehicleRollingCalculationCoordinator
     {
-        Task<ResultMonad<VehicleRollingBigModel>> PrepareDataModel(
+        ResultMonad<VehicleRollingBigModel> PrepareDataModel(
             [DisallowNull] PassTypeCalculationParameters data,
             bool? IsMirroredByZ,
             CancellationToken cancellationToken);
