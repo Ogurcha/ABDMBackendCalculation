@@ -36,7 +36,7 @@ namespace Abdm.Calculation.BLL.Services.SurfaceData
 
             var finish = passageIntervals.Select(x => x.AbsolutePositionRight).Max();
 
-            surface.SurfacePoints = surface.SurfacePoints.SelectMany(p => new List<Vector3D>() { (start, p.Y, p.Z), (finish, p.Y, p.Z) }).ToArray();
+            surface.SurfacePoints = surface.PillarData.SelectMany(p => new List<Vector3D>() { (start, p.X, p.Y), (finish, p.X, p.Y) }).ToArray();
             var triangles = new List<Vector3I>();
             for (var i = 0; i < surface.SurfacePoints.Length - 2; i++)
             {
