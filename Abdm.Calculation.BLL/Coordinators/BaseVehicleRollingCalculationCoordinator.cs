@@ -166,11 +166,6 @@ namespace Abdm.Calculation.BLL.Coordinators
                 }
                 return surfaceDataException;
             }
-            var material = await materialService.GetMaterial(
-                (int)data.IssoId,
-                surface.SubstructureId,
-                surface.CheckPointType,
-                cancellationToken);
 
             if (!PassageIntervalService.GetPassageIntervals(data.Roadway.PassageIntervals, data.Roadway.PositionShift).SequenceEqual(intervals, new PassageIntervalEqualityComparer(doubleEqualityComparer)))
             {
@@ -191,10 +186,6 @@ namespace Abdm.Calculation.BLL.Coordinators
             if (data.Surface.SubstructureId != surface?.SubstructureId)
             {
                 return new ResultMonad<object>(new Exception("SubstructureId"));
-            }
-            if (data.Surface.MaterialRaw.MaterialType != material?.MaterialType)
-            {
-                return new ResultMonad<object>(new Exception("MaterialType"));
             }
             if (data.Surface.Triangles != null && !data.Surface.Triangles.SequenceEqual(surface.Triangles))
             {
