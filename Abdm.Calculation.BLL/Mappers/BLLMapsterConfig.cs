@@ -1,4 +1,5 @@
-﻿using Abdm.Calculation.BLL.Entities;
+﻿using System.Xml.Serialization;
+using Abdm.Calculation.BLL.Entities;
 using Abdm.Calculation.BLL.Enums;
 using Abdm.Calculation.BLL.Helpers;
 using Abdm.Calculation.BLL.Interfaces;
@@ -36,8 +37,13 @@ namespace Abdm.Calculation.BLL.Mappers
             .Map(dst => dst.OtherLoad, src => src.OtherLoad)
             .Map(dst => dst.StrainCalculationGroupType, src => src.StrainCalculationType.Map())
             .Map(dst => dst.StrainCalculationType, src => src.StrainCalculationType)
-            .Map(dst => dst.Material, src => src.MaterialRaw.Map())
-            .Map(dst => dst.StrainTypeSpecificData, src => src.Map());
+            .Ignore(dst => dst.Material!)
+            .Ignore(dst => dst.StrainTypeSpecificData!)
+            .AfterMapping((src, dst) =>
+            {
+                dst.Material = src.MaterialRaw.Map();
+                dst.StrainTypeSpecificData = src.Map();
+            });
 
             TypeAdapterConfig<LoadSchema, LoadModel>
             .NewConfig()
@@ -228,7 +234,7 @@ namespace Abdm.Calculation.BLL.Mappers
 
             return new SteelConcreteData
             {
-                CrossSection = null,
+                CrossSection = new CrossSection { Corners = [], Rectangles = [] },
                 SteelConcreteParameters = surface.Adapt<IssoSteelConcreteParameters>()
             };
         }
