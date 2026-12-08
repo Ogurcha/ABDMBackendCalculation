@@ -2,8 +2,6 @@
 {
     public class IssoSteelConcreteParameters
     {
-        public int WorkSign { get; set; }
-
         public double Ea { get; set; }
 
         public double Es { get; set; }
