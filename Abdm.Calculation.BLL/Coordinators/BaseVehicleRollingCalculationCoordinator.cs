@@ -5,6 +5,7 @@ using Abdm.Calculation.BLL.Models;
 using Abdm.Calculation.BLL.Models.DataTransfer;
 using Abdm.Calculation.BLL.Services;
 using Abdm.Calculation.BLL.Services.LowLevelCalculation;
+using Abdm.Calculation.BLL.Services.SurfaceData;
 using Abdm.Calculation.Graphics;
 using Abdm.Calculation.Maths.Helpers;
 using Abdm.Calculation.Maths.Models;
@@ -24,7 +25,8 @@ namespace Abdm.Calculation.BLL.Coordinators
         ICoefficientProviderFactory coefficientProviderFactory,
         IEnumerable<IProfileYZService> profileYZServices,
         IEnumerable<IVehicleStrainProvider> vehicleStrainProviders,
-        IEnumerable<IVehicleTrajectoryManager> vehicleTrajectoryManagers
+        IEnumerable<IVehicleTrajectoryManager> vehicleTrajectoryManagers,
+        IPillarDataService pillarDataService
         ) : IBaseVehicleRollingCalculationCoordinator
     {
         private const string meshErrorMessage = "Mesh construction failed";
@@ -42,6 +44,8 @@ namespace Abdm.Calculation.BLL.Coordinators
                 return new ResultMonad<VehicleRollingBigModel>(new Exception(roadRulesNotFoundErrorMessage));
             }
 
+            var intervalsModel = PassageIntervalService.GetPassageIntervals(data.Roadway.PassageIntervals, data.Roadway.PositionShift).ToArray();
+            pillarDataService.UpdateSurfaceDataFromPillarData(data.Surface, intervalsModel);
             var dataModel = data.Adapt<VehicleRollingSmallModel>();
             DataModelFixer.Fix(dataModel, data);
             dataModel.Load.IsSymmetric = symmetryService.IsLoadSymmetric(dataModel.Load);
@@ -75,7 +79,7 @@ namespace Abdm.Calculation.BLL.Coordinators
             return new ResultMonad<VehicleRollingBigModel>(new VehicleRollingBigModel
             {
                 Data = dataModel,
-                Intervals = PassageIntervalService.GetPassageIntervals(data.Roadway.PassageIntervals, data.Roadway.PositionShift).ToArray(),
+                Intervals = intervalsModel,
                 RoadRules = roadRules,
                 Mesh = mesh,
                 SecondaryMesh = secondaryMesh,

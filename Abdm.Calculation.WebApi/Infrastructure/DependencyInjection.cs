@@ -58,7 +58,7 @@ namespace Abdm.Calculation.Infrastructure
             services.AddScoped<ITrajectoryFilterProvider, TrajectoryFilterProvider>();
             services.AddScoped<IMeshManager, MeshManager>();
             services.AddScoped<ISymmetryService, SymmetryService>();
-
+            services.AddScoped<IPillarDataService, PillarDataService>();
             services.AddScoped<IVehicleStrainProvider, VehicleStrainProvider>();
             services.AddScoped<IVehicleStrainProvider, VehicleStrainProviderVolumetric>();
             services.AddScoped<IProfileYZService, ProfileYZService>();
