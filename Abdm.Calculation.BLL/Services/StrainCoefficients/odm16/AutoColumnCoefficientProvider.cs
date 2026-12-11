@@ -68,6 +68,10 @@ namespace Abdm.Calculation.BLL.Services.StrainCoefficients.odm16
                     return 1 + 15 / (37.5 + lambda);
                 }
             }
+            if (material.IsConcrete())
+            {
+                return Math.Max(1, 1 + (45 - lambda) / 135);
+            }
 
             return NormConstants.MinStrainCoefficient;
         }
