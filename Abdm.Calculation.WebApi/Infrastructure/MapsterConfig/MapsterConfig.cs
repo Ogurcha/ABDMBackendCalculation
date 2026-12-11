@@ -6,6 +6,8 @@ using Abdm.Calculation.BLL.Models.StrainAnalysis;
 using Abdm.Calculation.BLL.Models.StrainAnalysis.Default;
 using Abdm.Calculation.BLL.Models.StrainAnalysis.SteelConcrete;
 using Abdm.Calculation.Maths.Models;
+using Abdm.Calculation.SteelConcrete.Models;
+using Abdm.Calculation.SteelConcrete.SteelConcrete;
 using Abdm.Calculation.WebApi.RequestModels;
 using Abdm.Calculation.WebApi.ResponseModels;
 using Abdm.Calculation.WebApi.ResponseModels.StrainAnalysis;
@@ -83,6 +85,27 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             .Map(dst => dst.PillarMaterialType, src => src.Cmatop)
             .Map(dst => dst.PillarType, src => src.Ctypop);
 
+            TypeAdapterConfig<CornerRequestModel, Corner>
+            .NewConfig()
+            .Map(dst => dst.Width, src => src.Width)
+            .Map(dst => dst.Height, src => src.Height)
+            .Map(dst => dst.H2, src => src.H2)
+            .Map(dst => dst.Location, src => src.Location);
+
+            TypeAdapterConfig<RectangleRequestModel, Rectangle>
+            .NewConfig()
+            .Map(dst => dst.Width, src => src.Width)
+            .Map(dst => dst.Height, src => src.Height)
+            .Map(dst => dst.DHeight, src => src.DHeight)
+            .Map(dst => dst.Ar, src => src.Ar)
+            .Map(dst => dst.dYr, src => src.DYr)
+            .Map(dst => dst.Material, src => src.Material);
+
+            TypeAdapterConfig<CrossSectionRequestModel, CrossSection>
+            .NewConfig()
+            .Map(dst => dst.Corners, src => src.Corners)
+            .Map(dst => dst.Rectangles, src => src.Rectangles);
+
             TypeAdapterConfig<SurfaceRequestModel, Surface>
             .NewConfig()
             .Map(dst => dst.SurfacePoints, src => src.SurfaceData)
@@ -126,7 +149,8 @@ namespace Abdm.Calculation.WebApi.Infrastructure.MapsterConfig
             .Map(dst => dst.M2g, src => src.M2g)
             .Map(dst => dst.Xsi1, src => src.Xsi1)
             .Map(dst => dst.Mp, src => src.Mp)
-            .Map(dst => dst.MaterialRaw, src => src.Material);
+            .Map(dst => dst.MaterialRaw, src => src.Material)
+            .Map(dst => dst.CrossSection, src => src.CrossSection);
 
             TypeAdapterConfig<RoadwayRequestModel, Roadway>
             .NewConfig()

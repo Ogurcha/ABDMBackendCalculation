@@ -1,5 +1,6 @@
 ﻿using Abdm.Calculation.DAL.Enums;
 using Abdm.Calculation.Maths.Models;
+using Abdm.Calculation.SteelConcrete.Models;
 
 namespace Abdm.Calculation.BLL.Models
 {
@@ -142,5 +143,7 @@ namespace Abdm.Calculation.BLL.Models
         #endregion
 
         public required MaterialRaw MaterialRaw { get; set; }
+
+        public required CrossSection CrossSection { get; set; }
     }
 }

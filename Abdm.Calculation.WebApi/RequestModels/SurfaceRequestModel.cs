@@ -193,6 +193,9 @@ namespace Abdm.Calculation.WebApi.RequestModels
 
         [JsonPropertyName("material")]
         public MaterialRequestModel Material { get; set; }
+
+        [JsonPropertyName("crossSection")]
+        public CrossSectionRequestModel CrossSection { get; set; }
     }
 
     public class SurfaceDataItemRequestModel
