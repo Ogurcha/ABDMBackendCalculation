@@ -5,10 +5,10 @@ namespace Abdm.Calculation.WebApi.RequestModels
     public class CrossSectionRequestModel
     {
         [JsonPropertyName("rectangles")]
-        public RectangleRequestModel Rectangles { get; set; }
+        public RectangleRequestModel[] Rectangles { get; set; }
 
         [JsonPropertyName("corners")]
-        public CornerRequestModel Corners { get; set; }
+        public CornerRequestModel[] Corners { get; set; }
     }
 
     public class RectangleRequestModel
