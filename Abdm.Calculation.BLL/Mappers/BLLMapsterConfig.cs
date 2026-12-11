@@ -234,7 +234,7 @@ namespace Abdm.Calculation.BLL.Mappers
 
             return new SteelConcreteData
             {
-                CrossSection = new CrossSection { Corners = [], Rectangles = [] },
+                CrossSection = surface.CrossSection,
                 SteelConcreteParameters = surface.Adapt<IssoSteelConcreteParameters>()
             };
         }
